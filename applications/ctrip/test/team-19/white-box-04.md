@@ -30,7 +30,7 @@ REQ-3.9 baseline 在创建后立即付款；REQ-4.4 只观察前端倒计时减�
 预期：支付被拒绝，不能把过期订单变成 Paid；不要求固定错误文案。
 实际：返回 `Payment successful`，状态变成 Paid。
 
-提交脚本仅包含上述一个揭露缺陷的测试。探索时使用的两个通过对照已从 Python 测试与工作台入口中移除，不计作提交用例。每次执行使用新的内存数据库，排除遗留数据干扰。
+提交脚本包含上述一个测试，每次执行使用新的内存数据库，排除遗留数据干扰。
 
 ## 运行命令和证据
 
@@ -44,7 +44,7 @@ REQ-3.9 baseline 在创建后立即付款；REQ-4.4 只观察前端倒计时减�
 
 ### 在工作台导入
 
-导入 [white-box-04.spec.ts](white-box-04.spec.ts)，只应看到一个固定标题用例：`Team 19: expired order must reject direct payment`。分组选择“新增测试”，勾选这一项评测。预期业务断言失败；错误详情和日志包含 Python 的具体断言及截止时间。若工作台还保留旧列表，先移除旧的 04 用例（含两个 `deadline control`），再重新导入；历史运行仍保留原来的三个标题，不代表当前提交内容。
+导入 [white-box-04.spec.ts](white-box-04.spec.ts)，只应看到一个固定标题用例：`Team 19: expired order must reject direct payment`。分组选择“新增测试”，勾选这一项评测。预期业务断言失败；错误详情和日志包含 Python 的具体断言及截止时间。
 
 入口会打开首页以初始化工作台浏览器夹具，再调用同目录 Python 脚本；不会在网页实际等待 30 分钟。有头评测只会看到首页。该子进程的执行不在教师工具的服务端覆盖采集范围内，所以不能用工作台覆盖图证明本案例支付分支的执行或覆盖增量，应以附带的 unittest 输出为证据。
 
@@ -63,7 +63,5 @@ node tools/whitebox-demo/cli.mjs run --app ctrip --source backend/app.py --new-t
 
 - [当前单用例 Python 完整输出](assets/white-box-04-single-case.txt)
 - [当前单用例工作台运行输出](assets/white-box-04-workbench.txt)
-
-本地旧文件 `white-box-04-run1.txt`、`white-box-04-run2.txt` 记录的是探索阶段三个测试的历史结果，保持原样，不列入本次提交清单。
 
 实际输出：`expires_at=1800001800.0`，`now=1800001801.0`，`payment_status='Paid'`。
