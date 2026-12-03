@@ -1,0 +1,108 @@
+Run: 2026-12-03T12-21-31-353Z-82534782
+
+Running 1 test using 1 worker
+
+(node:46604) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:46604) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"businessDate":"2026-07-19","pastDate":"2026-07-18","monthlyDisabled":false}
+  x  1 ..\..\applications\ctrip\test\team-19\white-box-03.spec.ts:5:1 › Team 19: monthly fare picker must also disable the past departure date (8.3s)
+
+
+  1) ..\..\applications\ctrip\test\team-19\white-box-03.spec.ts:5:1 › Team 19: monthly fare picker must also disable the past departure date 
+
+    Error: The alternate departure picker must preserve the past-date restriction
+
+    expect(locator).toBeDisabled() failed
+
+    Locator:  getByRole('dialog', { name: 'Monthly fares', exact: true }).getByRole('button', { name: '2026-07-18', exact: true })
+    Expected: disabled
+    Received: enabled
+    Timeout:  5000ms
+
+    Call log:
+      - The alternate departure picker must preserve the past-date restriction with timeout 5000ms
+      - waiting for getByRole('dialog', { name: 'Monthly fares', exact: true }).getByRole('button', { name: '2026-07-18', exact: true })
+        9 × locator resolved to <button type="button" class="date-choice" aria-label="2026-07-18" data-month-date="2026-07-18">…</button>
+          - unexpected value "enabled"
+
+
+      15 |   console.log(JSON.stringify({ businessDate: '2026-07-19', pastDate: '2026-07-18', monthlyDisabled: await past.isDisabled() }));
+      16 |   await page.screenshot({ path: testInfo.outputPath('after.png'), fullPage: true });
+    > 17 |   await expect(past, 'The alternate departure picker must preserve the past-date restriction').toBeDisabled();
+         |                                                                                                ^
+      18 | });
+      19 |
+        at D:\College\CS3604 Software Engineering\Fault_Revealing_Project\CS3604-software-testing\applications\ctrip\test\team-19\white-box-03.spec.ts:17:96
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\..\.whitebox-demo\runs\2026-12-03T12-21-31-353Z-82534782\cases\eb66ab01e039\test-results\eb66ab01e039-Team-19-month-8604f-ble-the-past-departure-date\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\..\.whitebox-demo\runs\2026-12-03T12-21-31-353Z-82534782\cases\eb66ab01e039\test-results\eb66ab01e039-Team-19-month-8604f-ble-the-past-departure-date\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\.whitebox-demo\runs\2026-12-03T12-21-31-353Z-82534782\cases\eb66ab01e039\test-results\eb66ab01e039-Team-19-month-8604f-ble-the-past-departure-date\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\..\.whitebox-demo\runs\2026-12-03T12-21-31-353Z-82534782\cases\eb66ab01e039\test-results\eb66ab01e039-Team-19-month-8604f-ble-the-past-departure-date\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    ..\..\applications\ctrip\test\team-19\white-box-03.spec.ts:5:1 › Team 19: monthly fare picker must also disable the past departure date 
+Run: 2026-12-03T12-26-00-709Z-c5264493
+
+Running 1 test using 1 worker
+
+(node:43840) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:43840) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"businessDate":"2026-07-19","pastDate":"2026-07-18","monthlyDisabled":false}
+  x  1 ..\..\applications\ctrip\test\team-19\white-box-03.spec.ts:5:1 › Team 19: monthly fare picker must also disable the past departure date (8.1s)
+
+
+  1) ..\..\applications\ctrip\test\team-19\white-box-03.spec.ts:5:1 › Team 19: monthly fare picker must also disable the past departure date 
+
+    Error: The alternate departure picker must preserve the past-date restriction
+
+    expect(locator).toBeDisabled() failed
+
+    Locator:  getByRole('dialog', { name: 'Monthly fares', exact: true }).getByRole('button', { name: '2026-07-18', exact: true })
+    Expected: disabled
+    Received: enabled
+    Timeout:  5000ms
+
+    Call log:
+      - The alternate departure picker must preserve the past-date restriction with timeout 5000ms
+      - waiting for getByRole('dialog', { name: 'Monthly fares', exact: true }).getByRole('button', { name: '2026-07-18', exact: true })
+        9 × locator resolved to <button type="button" class="date-choice" aria-label="2026-07-18" data-month-date="2026-07-18">…</button>
+          - unexpected value "enabled"
+
+
+      15 |   console.log(JSON.stringify({ businessDate: '2026-07-19', pastDate: '2026-07-18', monthlyDisabled: await past.isDisabled() }));
+      16 |   await page.screenshot({ path: testInfo.outputPath('after.png'), fullPage: true });
+    > 17 |   await expect(past, 'The alternate departure picker must preserve the past-date restriction').toBeDisabled();
+         |                                                                                                ^
+      18 | });
+      19 |
+        at D:\College\CS3604 Software Engineering\Fault_Revealing_Project\CS3604-software-testing\applications\ctrip\test\team-19\white-box-03.spec.ts:17:96
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\..\.whitebox-demo\runs\2026-12-03T12-26-00-709Z-c5264493\cases\eb66ab01e039\test-results\eb66ab01e039-Team-19-month-8604f-ble-the-past-departure-date\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\..\.whitebox-demo\runs\2026-12-03T12-26-00-709Z-c5264493\cases\eb66ab01e039\test-results\eb66ab01e039-Team-19-month-8604f-ble-the-past-departure-date\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\.whitebox-demo\runs\2026-12-03T12-26-00-709Z-c5264493\cases\eb66ab01e039\test-results\eb66ab01e039-Team-19-month-8604f-ble-the-past-departure-date\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\..\.whitebox-demo\runs\2026-12-03T12-26-00-709Z-c5264493\cases\eb66ab01e039\test-results\eb66ab01e039-Team-19-month-8604f-ble-the-past-departure-date\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    ..\..\applications\ctrip\test\team-19\white-box-03.spec.ts:5:1 › Team 19: monthly fare picker must also disable the past departure date 

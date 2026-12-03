@@ -1,0 +1,90 @@
+Run: 2026-12-03T12-21-31-353Z-82534782
+
+Running 1 test using 1 worker
+
+(node:48688) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:48688) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"initial":86399,"before":86389,"after":86399}
+  x  1 ..\..\applications\ctrip\test\team-19\white-box-02.spec.ts:5:1 › Team 19: filtering orders must not reset elapsed payment countdown (1.9s)
+
+
+  1) ..\..\applications\ctrip\test\team-19\white-box-02.spec.ts:5:1 › Team 19: filtering orders must not reset elapsed payment countdown 
+
+    Error: Filtering the same cached order must not restore elapsed seconds
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 86389
+    Received:    86399
+
+      18 |   console.log(JSON.stringify({ initial, before, after }));
+      19 |   await page.screenshot({ path: testInfo.outputPath('after.png'), fullPage: true });
+    > 20 |   expect(after, 'Filtering the same cached order must not restore elapsed seconds').toBeLessThanOrEqual(before);
+         |                                                                                     ^
+      21 | });
+      22 |
+        at D:\College\CS3604 Software Engineering\Fault_Revealing_Project\CS3604-software-testing\applications\ctrip\test\team-19\white-box-02.spec.ts:20:85
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\..\.whitebox-demo\runs\2026-12-03T12-21-31-353Z-82534782\cases\0f18e39e690e\test-results\0f18e39e690e-Team-19-filte-c01c5-t-elapsed-payment-countdown\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\..\.whitebox-demo\runs\2026-12-03T12-21-31-353Z-82534782\cases\0f18e39e690e\test-results\0f18e39e690e-Team-19-filte-c01c5-t-elapsed-payment-countdown\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\.whitebox-demo\runs\2026-12-03T12-21-31-353Z-82534782\cases\0f18e39e690e\test-results\0f18e39e690e-Team-19-filte-c01c5-t-elapsed-payment-countdown\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\..\.whitebox-demo\runs\2026-12-03T12-21-31-353Z-82534782\cases\0f18e39e690e\test-results\0f18e39e690e-Team-19-filte-c01c5-t-elapsed-payment-countdown\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    ..\..\applications\ctrip\test\team-19\white-box-02.spec.ts:5:1 › Team 19: filtering orders must not reset elapsed payment countdown 
+Run: 2026-12-03T12-26-00-709Z-c5264493
+
+Running 1 test using 1 worker
+
+(node:49680) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:49680) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"initial":86399,"before":86389,"after":86399}
+  x  1 ..\..\applications\ctrip\test\team-19\white-box-02.spec.ts:5:1 › Team 19: filtering orders must not reset elapsed payment countdown (1.9s)
+
+
+  1) ..\..\applications\ctrip\test\team-19\white-box-02.spec.ts:5:1 › Team 19: filtering orders must not reset elapsed payment countdown 
+
+    Error: Filtering the same cached order must not restore elapsed seconds
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 86389
+    Received:    86399
+
+      18 |   console.log(JSON.stringify({ initial, before, after }));
+      19 |   await page.screenshot({ path: testInfo.outputPath('after.png'), fullPage: true });
+    > 20 |   expect(after, 'Filtering the same cached order must not restore elapsed seconds').toBeLessThanOrEqual(before);
+         |                                                                                     ^
+      21 | });
+      22 |
+        at D:\College\CS3604 Software Engineering\Fault_Revealing_Project\CS3604-software-testing\applications\ctrip\test\team-19\white-box-02.spec.ts:20:85
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\..\.whitebox-demo\runs\2026-12-03T12-26-00-709Z-c5264493\cases\0f18e39e690e\test-results\0f18e39e690e-Team-19-filte-c01c5-t-elapsed-payment-countdown\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\..\.whitebox-demo\runs\2026-12-03T12-26-00-709Z-c5264493\cases\0f18e39e690e\test-results\0f18e39e690e-Team-19-filte-c01c5-t-elapsed-payment-countdown\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\.whitebox-demo\runs\2026-12-03T12-26-00-709Z-c5264493\cases\0f18e39e690e\test-results\0f18e39e690e-Team-19-filte-c01c5-t-elapsed-payment-countdown\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\..\.whitebox-demo\runs\2026-12-03T12-26-00-709Z-c5264493\cases\0f18e39e690e\test-results\0f18e39e690e-Team-19-filte-c01c5-t-elapsed-payment-countdown\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    ..\..\applications\ctrip\test\team-19\white-box-02.spec.ts:5:1 › Team 19: filtering orders must not reset elapsed payment countdown 

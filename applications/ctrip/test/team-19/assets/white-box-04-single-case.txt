@@ -1,0 +1,19 @@
+Command: python -B applications/ctrip/test/team-19/white-box-04.py
+{'expires_at': 1800001800.0, 'now': 1800001801.0, 'payment_status': 'Paid'}
+
+test_expired_order_cannot_be_paid_without_intermediate_read (__main__.PaymentDeadlineTests.test_expired_order_cannot_be_paid_without_intermediate_read) ... FAIL
+
+======================================================================
+FAIL: test_expired_order_cannot_be_paid_without_intermediate_read (__main__.PaymentDeadlineTests.test_expired_order_cannot_be_paid_without_intermediate_read)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\College\CS3604 Software Engineering\Fault_Revealing_Project\CS3604-software-testing\applications\ctrip\test\team-19\white-box-04.py", line 51, in test_expired_order_cannot_be_paid_without_intermediate_read
+    self.assertNotEqual(result['order']['payment_status'], 'Paid',
+AssertionError: 'Paid' == 'Paid' : Expired order accepted payment without an intervening orders.get/list
+
+----------------------------------------------------------------------
+Ran 1 test in 0.005s
+
+FAILED (failures=1)
+
+Exit code: 1

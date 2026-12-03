@@ -1,0 +1,26 @@
+Run: 2026-12-03T12-12-33-064Z-0e6e6b13
+Test: Team 19: newly paid booking appears in pending vouchers
+Error: expect(locator).toBeVisible() failed
+
+Locator: getByRole('region', { name: 'Pending vouchers', exact: true }).getByText('CTRIP20260719862', { exact: true })
+Expected: visible
+Timeout: 5000ms
+Error: element(s) not found
+
+Call log:
+  - Expect "toBeVisible" with timeout 5000ms
+  - waiting for getByRole('region', { name: 'Pending vouchers', exact: true }).getByText('CTRIP20260719862', { exact: true })
+
+Run: 2026-12-03T12-13-32-094Z-f53c3854
+Test: Team 19: newly paid booking appears in pending vouchers
+Error: expect(locator).toBeVisible() failed
+
+Locator: getByRole('region', { name: 'Pending vouchers', exact: true }).getByText('CTRIP20260719825', { exact: true })
+Expected: visible
+Timeout: 5000ms
+Error: element(s) not found
+
+Call log:
+  - Expect "toBeVisible" with timeout 5000ms
+  - waiting for getByRole('region', { name: 'Pending vouchers', exact: true }).getByText('CTRIP20260719825', { exact: true })
+

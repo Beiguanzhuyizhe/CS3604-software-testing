@@ -1,0 +1,34 @@
+Command: node tools/whitebox-demo/cli.mjs run --app ctrip --source backend/app.py --new-test test/team-19/white-box-04.spec.ts
+Run: .whitebox-demo\runs\2026-12-03T13-23-10-301Z-d0b6ce16
+Case ready: 285dec1cf459; Team 19: expired order must reject direct payment
+285dec1cf459: failed; coverage=collected
+Unified report: D:\College\CS3604 Software Engineering\Fault_Revealing_Project\CS3604-software-testing\.whitebox-demo\runs\2026-12-03T13-23-10-301Z-d0b6ce16\report\index.html
+Result: completed-with-failures
+
+
+Exit code: 1
+
+Verified execution error (from .whitebox-demo/runs/2026-12-03T13-23-10-301Z-d0b6ce16/cases/285dec1cf459/execution.json):
+Error: Backend requirement assertion:
+{'expires_at': 1800001800.0, 'now': 1800001801.0, 'payment_status': 'Paid'}
+
+test_expired_order_cannot_be_paid_without_intermediate_read (__main__.PaymentDeadlineTests.test_expired_order_cannot_be_paid_without_intermediate_read) ... FAIL
+
+======================================================================
+FAIL: test_expired_order_cannot_be_paid_without_intermediate_read (__main__.PaymentDeadlineTests.test_expired_order_cannot_be_paid_without_intermediate_read)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\College\CS3604 Software Engineering\Fault_Revealing_Project\CS3604-software-testing\applications\ctrip\test\team-19\white-box-04.py", line 51, in test_expired_order_cannot_be_paid_without_intermediate_read
+    self.assertNotEqual(result['order']['payment_status'], 'Paid',
+AssertionError: 'Paid' == 'Paid' : Expired order accepted payment without an intervening orders.get/list
+
+----------------------------------------------------------------------
+Ran 1 test in 0.005s
+
+FAILED (failures=1)
+
+
+expect(received).toBe(expected) // Object.is equality
+
+Expected: 0
+Received: 1
