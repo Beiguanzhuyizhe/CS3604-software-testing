@@ -1,0 +1,234 @@
+Ctrip / Team 19 — Submission validation
+Members: 陈墨涵、陈彦洁
+
+Application checkout at audit start: eab1c84fbbb14d99bd3b1ceee6182f2d92b5b34d
+Submitted scripts are identified by SHA-256 below; they were not changed between these two runs.
+white-box-01.spec.ts SHA-256: f24388193d3f4403e91660b460590a8f78747417933078eb822f5366749292ff
+white-box-02.spec.ts SHA-256: f5f3e6f9857edc4d1fb8cd3617eeb458781b4d09552819084d0c6c27b9c6aec6
+white-box-03.spec.ts SHA-256: 9a5d1352ddea39d3fdf76042fc9841c861977ea84886245a9577615e5718cec6
+white-box-04.spec.ts SHA-256: dd2f4fcef5b605cd71071c501e2b099558b322661f3550968fd12bebe7089ed1
+black-box-01.spec.ts SHA-256: f4e42035a4429d0a4dc6aaf8ba0bf6cb4fcf4cbe66fd07e218d128aa71331a58
+black-box-02.spec.ts SHA-256: 9db824f68123324c3acd5cec1068ce63a156e82fce743ec9b6e35189c509dc9a
+white-box-04.py SHA-256: ffba2e237d5451297b2b95383e5938841eba2f5cab0509018cd7304268621337
+
+Scope: 6 submitted cases, each executed twice in independently isolated workbench cases.
+A business-assertion failure is the expected fault-revealing outcome on the supplied implementation.
+WB04 uses its own in-memory SQLite/Python process; its payment path is NOT included in workbench server coverage.
+
+=== Batch 1 ===
+Run: 2026-12-03T14-23-08-520Z-d62a4eeb
+Created UTC: 2026-12-03T14:23:08.793Z
+Node: v24.11.1
+Status: completed-with-failures; CLI exit code: 1
+
+white-box-01 | c02248141946 | Team 19: newly paid booking appears in pending vouchers
+Status: failed
+Failure:
+Error: expect(locator).toBeVisible() failed
+
+Locator: getByRole('region', { name: 'Pending vouchers', exact: true }).getByText('CTRIP20260719425', { exact: true })
+Expected: visible
+Timeout: 5000ms
+Error: element(s) not found
+
+Call log:
+  - Expect "toBeVisible" with timeout 5000ms
+  - waiting for getByRole('region', { name: 'Pending vouchers', exact: true }).getByText('CTRIP20260719425', { exact: true })
+
+
+white-box-02 | 0f18e39e690e | Team 19: filtering orders must not reset elapsed payment countdown
+Status: failed
+Failure:
+Error: Filtering the same cached order must not restore elapsed seconds
+
+expect(received).toBeLessThanOrEqual(expected)
+
+Expected: <= 86389
+Received:    86399
+
+white-box-03 | eb66ab01e039 | Team 19: monthly fare picker must also disable the past departure date
+Status: failed
+Failure:
+Error: The alternate departure picker must preserve the past-date restriction
+
+expect(locator).toBeDisabled() failed
+
+Locator:  getByRole('dialog', { name: 'Monthly fares', exact: true }).getByRole('button', { name: '2026-07-18', exact: true })
+Expected: disabled
+Received: enabled
+Timeout:  5000ms
+
+Call log:
+  - The alternate departure picker must preserve the past-date restriction with timeout 5000ms
+  - waiting for getByRole('dialog', { name: 'Monthly fares', exact: true }).getByRole('button', { name: '2026-07-18', exact: true })
+    9 × locator resolved to <button type="button" class="date-choice" aria-label="2026-07-18" data-month-date="2026-07-18">…</button>
+      - unexpected value "enabled"
+
+
+white-box-04 | 285dec1cf459 | Team 19: expired order must reject direct payment
+Status: failed
+Failure:
+Error: Backend requirement assertion:
+{'expires_at': 1800001800.0, 'now': 1800001801.0, 'payment_status': 'Paid'}
+
+test_expired_order_cannot_be_paid_without_intermediate_read (__main__.PaymentDeadlineTests.test_expired_order_cannot_be_paid_without_intermediate_read) ... FAIL
+
+======================================================================
+FAIL: test_expired_order_cannot_be_paid_without_intermediate_read (__main__.PaymentDeadlineTests.test_expired_order_cannot_be_paid_without_intermediate_read)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\College\CS3604 Software Engineering\Fault_Revealing_Project\CS3604-software-testing\applications\ctrip\test\team-19\white-box-04.py", line 51, in test_expired_order_cannot_be_paid_without_intermediate_read
+    self.assertNotEqual(result['order']['payment_status'], 'Paid',
+AssertionError: 'Paid' == 'Paid' : Expired order accepted payment without an intervening orders.get/list
+
+----------------------------------------------------------------------
+Ran 1 test in 0.005s
+
+FAILED (failures=1)
+
+
+expect(received).toBe(expected) // Object.is equality
+
+Expected: 0
+Received: 1
+
+black-box-01 | 48fe24a74bb5 | Team 19: calendar quotes must not contradict an empty Chengdu-Shenzhen search
+Status: failed
+Failure:
+Error: No unfiltered Chengdu-Shenzhen flights on 2026-07-22: neither calendar should advertise an available fare
+
+expect(received).toEqual(expected) // deep equality
+
+- Expected  - 2
++ Received  + 2
+
+  Object {
+-   "calendarQuote": null,
+-   "dateBarQuote": null,
++   "calendarQuote": "¥320",
++   "dateBarQuote": "¥320",
+  }
+
+black-box-02 | 989290be844b | Team 19: Chongqing directory link must not open Beijing Capital Airport
+Status: failed
+Failure:
+Error: Clicking Chongqing must not identify the destination as Beijing Capital Airport
+
+expect(received).not.toBe(expected) // Object.is equality
+
+Expected: not "Beijing Capital Airport"
+
+=== Batch 2 ===
+Run: 2026-12-03T14-24-32-960Z-64cc6770
+Created UTC: 2026-12-03T14:24:33.199Z
+Node: v24.11.1
+Status: completed-with-failures; CLI exit code: 1
+
+white-box-01 | c02248141946 | Team 19: newly paid booking appears in pending vouchers
+Status: failed
+Failure:
+Error: expect(locator).toBeVisible() failed
+
+Locator: getByRole('region', { name: 'Pending vouchers', exact: true }).getByText('CTRIP20260719820', { exact: true })
+Expected: visible
+Timeout: 5000ms
+Error: element(s) not found
+
+Call log:
+  - Expect "toBeVisible" with timeout 5000ms
+  - waiting for getByRole('region', { name: 'Pending vouchers', exact: true }).getByText('CTRIP20260719820', { exact: true })
+
+
+white-box-02 | 0f18e39e690e | Team 19: filtering orders must not reset elapsed payment countdown
+Status: failed
+Failure:
+Error: Filtering the same cached order must not restore elapsed seconds
+
+expect(received).toBeLessThanOrEqual(expected)
+
+Expected: <= 86389
+Received:    86399
+
+white-box-03 | eb66ab01e039 | Team 19: monthly fare picker must also disable the past departure date
+Status: failed
+Failure:
+Error: The alternate departure picker must preserve the past-date restriction
+
+expect(locator).toBeDisabled() failed
+
+Locator:  getByRole('dialog', { name: 'Monthly fares', exact: true }).getByRole('button', { name: '2026-07-18', exact: true })
+Expected: disabled
+Received: enabled
+Timeout:  5000ms
+
+Call log:
+  - The alternate departure picker must preserve the past-date restriction with timeout 5000ms
+  - waiting for getByRole('dialog', { name: 'Monthly fares', exact: true }).getByRole('button', { name: '2026-07-18', exact: true })
+    9 × locator resolved to <button type="button" class="date-choice" aria-label="2026-07-18" data-month-date="2026-07-18">…</button>
+      - unexpected value "enabled"
+
+
+white-box-04 | 285dec1cf459 | Team 19: expired order must reject direct payment
+Status: failed
+Failure:
+Error: Backend requirement assertion:
+{'expires_at': 1800001800.0, 'now': 1800001801.0, 'payment_status': 'Paid'}
+
+test_expired_order_cannot_be_paid_without_intermediate_read (__main__.PaymentDeadlineTests.test_expired_order_cannot_be_paid_without_intermediate_read) ... FAIL
+
+======================================================================
+FAIL: test_expired_order_cannot_be_paid_without_intermediate_read (__main__.PaymentDeadlineTests.test_expired_order_cannot_be_paid_without_intermediate_read)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\College\CS3604 Software Engineering\Fault_Revealing_Project\CS3604-software-testing\applications\ctrip\test\team-19\white-box-04.py", line 51, in test_expired_order_cannot_be_paid_without_intermediate_read
+    self.assertNotEqual(result['order']['payment_status'], 'Paid',
+AssertionError: 'Paid' == 'Paid' : Expired order accepted payment without an intervening orders.get/list
+
+----------------------------------------------------------------------
+Ran 1 test in 0.005s
+
+FAILED (failures=1)
+
+
+expect(received).toBe(expected) // Object.is equality
+
+Expected: 0
+Received: 1
+
+black-box-01 | 48fe24a74bb5 | Team 19: calendar quotes must not contradict an empty Chengdu-Shenzhen search
+Status: failed
+Failure:
+Error: No unfiltered Chengdu-Shenzhen flights on 2026-07-22: neither calendar should advertise an available fare
+
+expect(received).toEqual(expected) // deep equality
+
+- Expected  - 2
++ Received  + 2
+
+  Object {
+-   "calendarQuote": null,
+-   "dateBarQuote": null,
++   "calendarQuote": "¥320",
++   "dateBarQuote": "¥320",
+  }
+
+black-box-02 | 989290be844b | Team 19: Chongqing directory link must not open Beijing Capital Airport
+Status: failed
+Failure:
+Error: Clicking Chongqing must not identify the destination as Beijing Capital Airport
+
+expect(received).not.toBe(expected) // Object.is equality
+
+Expected: not "Beijing Capital Airport"
+
+=== Non-duplication / expectation review ===
+white-box-01: 新支付订单缺少 voucher_status，报销列表过滤掉新增记录
+white-box-02: 筛选重绘重置倒计时起点
+white-box-03: 月度日期入口遗漏过去日期限制
+white-box-04: 支付入口遗漏订单截止时间检查
+black-box-01: 票价表缺少路线维度，空库存路线仍显示可用报价
+black-box-02: 重庆目录项映射为北京机场 ID
+
+The six failures concern distinct behaviors/root causes. Related baseline tests do not exercise the same combinations. WB03 and BB01 share date UI but differ in cause (date validity vs route-price association).
+WB03 and both black-box cases use business-consistency reasoning, per the instructor policy reported by the team; no independent reference-system run is claimed. Final grading remains the instructor's decision.
+Original teammate observations.json records UI observations only; the current workbench logs are the formal assertion evidence.

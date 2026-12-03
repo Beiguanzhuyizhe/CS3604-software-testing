@@ -1,0 +1,59 @@
+Case: Team 19: Chongqing directory link must not open Beijing Capital Airport
+Run: 2026-12-03T14-24-32-960Z-64cc6770
+Created UTC: 2026-12-03T14:24:33.199Z
+Status: failed
+Individual reproduction command (after environment setup):
+node tools/whitebox-demo/cli.mjs run --app ctrip --source frontend/pages-services.js --new-test test/team-19/black-box-02.spec.ts
+
+Actual assertion:
+Error: Clicking Chongqing must not identify the destination as Beijing Capital Airport
+
+expect(received).not.toBe(expected) // Object.is equality
+
+Expected: not "Beijing Capital Airport"
+
+Original workbench Playwright output (ANSI codes and trailing whitespace removed):
+
+Running 1 test using 1 worker
+
+(node:49712) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:49712) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"clickedLink":"Chongqing","clickedHref":"#/airports/beijing","finalHash":"#/airports/beijing","heading":"Beijing Capital Airport"}
+  x  1 ..\..\applications\ctrip\test\team-19\black-box-02.spec.ts:8:1 › Team 19: Chongqing directory link must not open Beijing Capital Airport (1.7s)
+
+
+  1) ..\..\applications\ctrip\test\team-19\black-box-02.spec.ts:8:1 › Team 19: Chongqing directory link must not open Beijing Capital Airport
+
+    Error: Clicking Chongqing must not identify the destination as Beijing Capital Airport
+
+    expect(received).not.toBe(expected) // Object.is equality
+
+    Expected: not "Beijing Capital Airport"
+
+      29 |   // No invented Chongqing airport name, phone, runway count or URL spelling.
+      30 |   expect(await title.innerText(), 'Clicking Chongqing must not identify the destination as Beijing Capital Airport')
+    > 31 |     .not.toBe('Beijing Capital Airport');
+         |          ^
+      32 |   const overview = region(page, 'Airport overview');
+      33 |   if (await overview.count()) {
+      34 |     await expect(overview, 'Chongqing must not expose Beijing Capital Airport as its airport overview')
+        at D:\College\CS3604 Software Engineering\Fault_Revealing_Project\CS3604-software-testing\applications\ctrip\test\team-19\black-box-02.spec.ts:31:10
+
+    attachment #3: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\..\.whitebox-demo\runs\2026-12-03T14-24-32-960Z-64cc6770\cases\989290be844b\test-results\989290be844b-Team-19-Chong-58e75-pen-Beijing-Capital-Airport\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\..\.whitebox-demo\runs\2026-12-03T14-24-32-960Z-64cc6770\cases\989290be844b\test-results\989290be844b-Team-19-Chong-58e75-pen-Beijing-Capital-Airport\error-context.md
+
+    attachment #5: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\.whitebox-demo\runs\2026-12-03T14-24-32-960Z-64cc6770\cases\989290be844b\test-results\989290be844b-Team-19-Chong-58e75-pen-Beijing-Capital-Airport\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\..\.whitebox-demo\runs\2026-12-03T14-24-32-960Z-64cc6770\cases\989290be844b\test-results\989290be844b-Team-19-Chong-58e75-pen-Beijing-Capital-Airport\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    ..\..\applications\ctrip\test\team-19\black-box-02.spec.ts:8:1 › Team 19: Chongqing directory link must not open Beijing Capital Airport

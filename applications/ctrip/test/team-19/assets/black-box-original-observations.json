@@ -1,0 +1,52 @@
+{
+  "sourceRevision": "cfacdb1322043bbd3b34b90ac74ad65fef9595c7",
+  "node": "v24.20.0",
+  "browser": "158.0.4370.45",
+  "browserChannel": "msedge",
+  "businessClock": "2026-07-19T08:00:00+08:00",
+  "method": "Public UI reproduction; assertions verify reported observations, not requirement conformance.",
+  "runs": [
+    {
+      "repeat": 1,
+      "case": "T19-01",
+      "route": "Chengdu - Shenzhen",
+      "date": "2026-07-22",
+      "calendarLabel": "22\n¥320",
+      "dateBarLabel": "2026-07-22\n¥320",
+      "matches": 0,
+      "nonstopOnly": false,
+      "airline": "All airlines",
+      "result": "No flights found"
+    },
+    {
+      "repeat": 1,
+      "case": "T19-02",
+      "clickedLink": "Chongqing",
+      "href": "#/airports/beijing",
+      "finalHash": "#/airports/beijing",
+      "heading": "Beijing Capital Airport",
+      "overview": "Airport overview\n\nChina's first national gateway.\n\nBeijing Capital Airport is located in Beijing and operates 3 runways.\n\nLocationBeijing\nRunways3 runways\nCharacterChina's first national gateway\nTravel snapshot\n-5°C to 3°C\nBeijing weather reference\n\nSupplied snapshot, not a live weather lookup."
+    },
+    {
+      "repeat": 2,
+      "case": "T19-01",
+      "route": "Chengdu - Shenzhen",
+      "date": "2026-07-22",
+      "calendarLabel": "22\n¥320",
+      "dateBarLabel": "2026-07-22\n¥320",
+      "matches": 0,
+      "nonstopOnly": false,
+      "airline": "All airlines",
+      "result": "No flights found"
+    },
+    {
+      "repeat": 2,
+      "case": "T19-02",
+      "clickedLink": "Chongqing",
+      "href": "#/airports/beijing",
+      "finalHash": "#/airports/beijing",
+      "heading": "Beijing Capital Airport",
+      "overview": "Airport overview\n\nChina's first national gateway.\n\nBeijing Capital Airport is located in Beijing and operates 3 runways.\n\nLocationBeijing\nRunways3 runways\nCharacterChina's first national gateway\nTravel snapshot\n-5°C to 3°C\nBeijing weather reference\n\nSupplied snapshot, not a live weather lookup."
+    }
+  ]
+}

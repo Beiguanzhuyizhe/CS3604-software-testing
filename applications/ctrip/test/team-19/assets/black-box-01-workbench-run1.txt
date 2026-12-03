@@ -1,0 +1,75 @@
+Case: Team 19: calendar quotes must not contradict an empty Chengdu-Shenzhen search
+Run: 2026-12-03T14-23-08-520Z-d62a4eeb
+Created UTC: 2026-12-03T14:23:08.793Z
+Status: failed
+Individual reproduction command (after environment setup):
+node tools/whitebox-demo/cli.mjs run --app ctrip --source frontend/flights.js --source frontend/pages-core.js --source frontend/pages-flights.js --new-test test/team-19/black-box-01.spec.ts
+
+Actual assertion:
+Error: No unfiltered Chengdu-Shenzhen flights on 2026-07-22: neither calendar should advertise an available fare
+
+expect(received).toEqual(expected) // deep equality
+
+- Expected  - 2
++ Received  + 2
+
+  Object {
+-   "calendarQuote": null,
+-   "dateBarQuote": null,
++   "calendarQuote": "¥320",
++   "dateBarQuote": "¥320",
+  }
+
+Original workbench Playwright output (ANSI codes and trailing whitespace removed):
+
+Running 1 test using 1 worker
+
+(node:37352) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:37352) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"origin":"Chengdu","destination":"Shenzhen","date":"2026-07-22","calendarQuote":"¥320","dateBarQuote":"¥320","flightCount":0,"nonstopOnly":false,"airline":"All airlines"}
+  x  1 ..\..\applications\ctrip\test\team-19\black-box-01.spec.ts:8:1 › Team 19: calendar quotes must not contradict an empty Chengdu-Shenzhen search (2.2s)
+
+
+  1) ..\..\applications\ctrip\test\team-19\black-box-01.spec.ts:8:1 › Team 19: calendar quotes must not contradict an empty Chengdu-Shenzhen search
+
+    Error: No unfiltered Chengdu-Shenzhen flights on 2026-07-22: neither calendar should advertise an available fare
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 2
+    + Received  + 2
+
+      Object {
+    -   "calendarQuote": null,
+    -   "dateBarQuote": null,
+    +   "calendarQuote": "¥320",
+    +   "dateBarQuote": "¥320",
+      }
+
+      47 |     await visible(button(flights, 'Modify search'));
+      48 |     expect({ calendarQuote, dateBarQuote }, 'No unfiltered Chengdu-Shenzhen flights on 2026-07-22: neither calendar should advertise an available fare')
+    > 49 |       .toEqual({ calendarQuote: null, dateBarQuote: null });
+         |        ^
+      50 |   } else {
+      51 |     // Also accepts a fix that supplies actual matching inventory instead of suppressing quotes.
+      52 |     await expect(flights.getByText('No flights found', { exact: true })).not.toBeVisible();
+        at D:\College\CS3604 Software Engineering\Fault_Revealing_Project\CS3604-software-testing\applications\ctrip\test\team-19\black-box-01.spec.ts:49:8
+
+    attachment #3: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\..\.whitebox-demo\runs\2026-12-03T14-23-08-520Z-d62a4eeb\cases\48fe24a74bb5\test-results\48fe24a74bb5-Team-19-calen-c4b1f-pty-Chengdu-Shenzhen-search\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\..\.whitebox-demo\runs\2026-12-03T14-23-08-520Z-d62a4eeb\cases\48fe24a74bb5\test-results\48fe24a74bb5-Team-19-calen-c4b1f-pty-Chengdu-Shenzhen-search\error-context.md
+
+    attachment #5: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\.whitebox-demo\runs\2026-12-03T14-23-08-520Z-d62a4eeb\cases\48fe24a74bb5\test-results\48fe24a74bb5-Team-19-calen-c4b1f-pty-Chengdu-Shenzhen-search\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\..\.whitebox-demo\runs\2026-12-03T14-23-08-520Z-d62a4eeb\cases\48fe24a74bb5\test-results\48fe24a74bb5-Team-19-calen-c4b1f-pty-Chengdu-Shenzhen-search\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    ..\..\applications\ctrip\test\team-19\black-box-01.spec.ts:8:1 › Team 19: calendar quotes must not contradict an empty Chengdu-Shenzhen search
